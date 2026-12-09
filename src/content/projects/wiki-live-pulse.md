@@ -9,7 +9,7 @@ github: https://github.com/Chandana18G/wiki-live-pulse
 highlights: ["Kappa + Medallion on GCP", "Dead-letter topic + replay", "Live + history dashboard"]
 featured: true
 order: 1
-# TODO: add dashboard screenshot and results after the 18 Dec 2026 presentation
+# TODO: add dashboard screenshot after the 18 Dec 2026 presentation
 ---
 
 ## Problem
@@ -46,11 +46,16 @@ server-sent events. No API key is needed.
 
 ## Results
 
-In progress, target date 18 December 2026. The pipeline runs live on Google Cloud (Frankfurt
-region), and the dashboard shows real Wikipedia edits as they happen. Estimated running cost is
-about USD 134 per month at list price, mostly for the two always-on workers. The repository also
-has an architecture diagram, eight architecture decision records, data-quality checks and scripts
-that test replay and backlog recovery; measured latency and throughput follow after the
-evaluation runs.
+Measured on the live system on 9 December 2026 (the presentation is on 18 December 2026):
 
-*A detailed write-up with results is coming soon.*
+- **Throughput:** 1.8 million edits in 24 hours, 20.8 edits per second on average and 42 at peak.
+- **Latency:** an edit reaches the pipeline 0.49 s after it is saved on Wikipedia (median),
+  0.94 s at p95 and 1.14 s at p99.
+- **Correctness:** all nine data-quality checks passed and no message was dead-lettered. A
+  10-minute replay re-delivered 10,945 events, and every deduplicated count stayed the same.
+- **Capacity:** after a 10-minute pause, one processor cleared a backlog of 14,878 messages in
+  3 minutes, about 5× the normal rate, at only about 20% CPU.
+- **Bots:** 44.9% of all edits come from bots, ranging from 79.6% on Wikimedia Commons to 7.0% on
+  Wikidata.
+- **Cost:** estimated at about USD 134 per month at list price, mostly for the two always-on
+  workers. The actual bill for 1–9 December was USD 6.49, covered by education credits.
