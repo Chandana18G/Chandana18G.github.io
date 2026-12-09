@@ -6,7 +6,7 @@ summary: "A streaming data pipeline on Google Cloud that analyses every Wikipedi
 tags: [data-engineering, cloud, streaming, gcp]
 stack: [Python, Google Cloud Pub/Sub, Cloud Run, BigQuery, SQL, PySpark, Dataproc Serverless, Streamlit, Docker]
 github: https://github.com/Chandana18G/wiki-live-pulse
-highlights: ["Kappa + Medallion on GCP", "Live + history dashboard", "Tests run on every push (CI)"]
+highlights: ["Kappa + Medallion on GCP", "Dead-letter topic + replay", "Live + history dashboard"]
 featured: true
 order: 1
 # TODO: add dashboard screenshot and results after the 18 Dec 2026 presentation
@@ -17,8 +17,8 @@ order: 1
 Wikipedia is edited around the clock, by people and by bots. The project asks how it is being
 edited right now: how much of the work is done by bots, which pages are trending, and when edit
 activity spikes. It is a two-person group project for the *Cloud Computing and Data
-Architectures* course at SRH Hochschule Heidelberg; my part is ingestion, stream processing and
-spike detection.
+Architectures* course at SRH Hochschule Heidelberg; my part is ingestion, stream processing,
+reliability, spike detection, the history job, tests and the evaluation.
 
 ## Data
 
@@ -31,7 +31,9 @@ server-sent events. No API key is needed.
 - **Kappa architecture:** one stream path. A producer container reads the stream and publishes
   each edit to **Pub/Sub**, which keeps events for 7 days so they can be replayed.
 - **Processor** on **Cloud Run** writes raw events (bronze) and cleaned, typed rows (silver) to
-  **BigQuery**, and acknowledges messages only after they are saved, so nothing is lost.
+  **BigQuery**, and acknowledges messages only after they are saved, so nothing is lost. A
+  message that keeps failing is retried on its own and moved to a **dead-letter topic** after
+  15 attempts, and duplicates are removed by event id.
 - **Gold views** in SQL feed the dashboard: edits per minute, bot share, top pages, and a
   z-score spike detector that compares each minute with the previous hour.
 - A **Streamlit dashboard** on Cloud Run shows the live view (edits per minute, bots vs
@@ -44,8 +46,11 @@ server-sent events. No API key is needed.
 
 ## Results
 
-In progress, target date 18 December 2026. The producer, processor, dashboard, history job and
-deployment scripts are built and tested locally; the next step is running the pipeline on Google
-Cloud.
+In progress, target date 18 December 2026. The pipeline runs live on Google Cloud (Frankfurt
+region), and the dashboard shows real Wikipedia edits as they happen. Estimated running cost is
+about USD 134 per month at list price, mostly for the two always-on workers. The repository also
+has an architecture diagram, eight architecture decision records, data-quality checks and scripts
+that test replay and backlog recovery; measured latency and throughput follow after the
+evaluation runs.
 
 *A detailed write-up with results is coming soon.*
