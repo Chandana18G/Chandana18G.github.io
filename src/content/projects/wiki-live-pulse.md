@@ -51,10 +51,11 @@ Measured on the live system on 9 December 2026 (the presentation is on 18 Decemb
 - **Throughput:** 1.8 million edits in 24 hours, 20.8 edits per second on average and 42 in the busiest minute.
 - **Latency:** an edit reaches the pipeline 0.49 s after Wikimedia registers it (median),
   0.94 s at p95 and 1.14 s at p99; batching and the BigQuery write add up to about 2 s.
-- **Correctness:** all nine data-quality checks passed and no message was dead-lettered. A
-  10-minute replay wrote every event a second time, and every deduplicated count stayed the same.
+- **Correctness:** all nine data-quality checks passed and no message was dead-lettered. In
+  normal operation only 21 duplicates arrived in 25 hours, and a 10-minute replay that wrote every
+  event a second time left every deduplicated count unchanged.
 - **Capacity:** after a 10-minute pause, one processor cleared a backlog of 14,878 messages in
-  3 minutes while also handling the live stream (about 104 events/s, roughly 5× the
+  about 45 seconds while also handling the live stream (about 375 events/s, roughly 18× the
   normal rate), at only about 20% CPU.
 - **Bots:** 44.9% of all edits carry the bot flag, ranging from 79.6% on Wikimedia Commons to 7.0% on
   Wikidata.
