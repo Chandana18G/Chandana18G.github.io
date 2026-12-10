@@ -16,9 +16,10 @@ order: 1
 
 Wikipedia is edited around the clock, by people and by bots. The project asks how it is being
 edited right now: how much of the work is done by bots, which pages are trending, and when edit
-activity spikes. It is a two-person group project for the *Cloud Computing and Data
-Architectures* course at SRH Hochschule Heidelberg; my part is ingestion, stream processing,
-reliability, spike detection, the history job, tests and the evaluation.
+activity spikes. It is a course project for *Cloud Computing and Data Architectures* at SRH Hochschule
+Heidelberg; I built the whole pipeline: ingestion, stream processing, reliability, spike
+detection, the gold views and dashboard, deployment and IAM, the history job, tests and the
+evaluation.
 
 ## Data
 
