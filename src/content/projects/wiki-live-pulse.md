@@ -48,14 +48,15 @@ server-sent events. No API key is needed.
 
 Measured on the live system on 9 December 2026 (the presentation is on 18 December 2026):
 
-- **Throughput:** 1.8 million edits in 24 hours, 20.8 edits per second on average and 42 at peak.
-- **Latency:** an edit reaches the pipeline 0.49 s after it is saved on Wikipedia (median),
-  0.94 s at p95 and 1.14 s at p99.
+- **Throughput:** 1.8 million edits in 24 hours, 20.8 edits per second on average and 42 in the busiest minute.
+- **Latency:** an edit reaches the pipeline 0.49 s after Wikimedia registers it (median),
+  0.94 s at p95 and 1.14 s at p99; batching and the BigQuery write add up to about 2 s.
 - **Correctness:** all nine data-quality checks passed and no message was dead-lettered. A
-  10-minute replay re-delivered 10,945 events, and every deduplicated count stayed the same.
+  10-minute replay wrote every event a second time, and every deduplicated count stayed the same.
 - **Capacity:** after a 10-minute pause, one processor cleared a backlog of 14,878 messages in
-  3 minutes, about 5× the normal rate, at only about 20% CPU.
-- **Bots:** 44.9% of all edits come from bots, ranging from 79.6% on Wikimedia Commons to 7.0% on
+  3 minutes while also handling the live stream (about 104 events/s, roughly 5× the
+  normal rate), at only about 20% CPU.
+- **Bots:** 44.9% of all edits carry the bot flag, ranging from 79.6% on Wikimedia Commons to 7.0% on
   Wikidata.
 - **Cost:** estimated at about USD 134 per month at list price, mostly for the two always-on
   workers. The actual bill for 1–9 December was USD 6.49, covered by education credits.
