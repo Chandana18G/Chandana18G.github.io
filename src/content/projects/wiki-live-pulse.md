@@ -19,7 +19,8 @@ edited right now: how much of the work is done by bots, which pages are trending
 activity spikes. It is a course project for *Cloud Computing and Data Architectures* at SRH Hochschule
 Heidelberg; I built the whole pipeline: ingestion, stream processing, reliability, spike
 detection, the gold views and dashboard, deployment and IAM, the history job, tests and the
-evaluation.
+evaluation. The project was done in a team of two with Dinesh Swaminathan, who presents security and
+the advantages and disadvantages of the design; the team report is in the repository.
 
 ## Data
 
