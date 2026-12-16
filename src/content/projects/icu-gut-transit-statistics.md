@@ -15,7 +15,7 @@ order: 7
 
 ## Problem
 
-M.Sc. project for the *Statistics & Machine Learning* module (SRH University, winter term
+M.Sc. project for the *Statistics & Machine Learning* module (SRH University of Applied Sciences, winter term
 2025/26). Critically ill patients often can't tolerate tube feeding, and slow gut motility is a
 suspected cause. The goal was to replicate the statistics of a published clinical study:
 **do mechanically ventilated trauma patients have slower gastric emptying and small-bowel

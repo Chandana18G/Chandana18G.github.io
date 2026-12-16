@@ -26,7 +26,7 @@ export const en = {
   'home.role': 'Data Science & ML — NLP, RAG and forecasting',
   'home.greeting': "Hi, I'm",
   'home.lede':
-    'M.Sc. student in Applied Data Science & AI at SRH University. I turn messy public data into models I can defend: a RAG assistant that ranks the right passage first 88% of the time and refuses to guess, electricity price forecasts with 26% lower error than the naive baseline, and a news classifier at 91% accuracy.',
+    'M.Sc. student in Applied Data Science & AI at SRH University of Applied Sciences. I turn messy public data into models I can defend: a RAG assistant that ranks the right passage first 88% of the time and refuses to guess, electricity price forecasts with 26% lower error than the naive baseline, and a news classifier at 91% accuracy.',
   'home.cta.projects': 'See projects',
   'home.cta.contact': 'Get in touch',
   'home.cta.cv': 'Download CV',
@@ -45,7 +45,7 @@ export const en = {
   'glance.stack': 'stack',
   'glance.based': 'based',
   'glance.seeking': 'seeking',
-  'glance.roleValue': 'M.Sc. Applied Data Science & AI @ SRH University',
+  'glance.roleValue': 'M.Sc. Applied Data Science & AI @ SRH University of Applied Sciences',
   'glance.focusValue': 'NLP · RAG / GenAI · time-series forecasting',
   'glance.stackValue': 'Python · SQL · scikit-learn · XGBoost · FAISS · Power BI',
   'glance.basedValue': 'Regensburg, DE',
