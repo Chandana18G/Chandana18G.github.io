@@ -1,6 +1,6 @@
 ---
 title: "Wikipedia Live Pulse: Real-Time Edit Analytics on GCP"
-date: 2026-12-18
+date: 2026-12-23
 status: in-progress
 summary: "A streaming data pipeline on Google Cloud that analyses every Wikipedia edit as it happens: bots vs humans, trending pages and unusual spikes, built with Pub/Sub, Cloud Run and BigQuery."
 tags: [data-engineering, cloud, streaming, gcp]
@@ -9,7 +9,7 @@ github: https://github.com/Chandana18G/wiki-live-pulse
 highlights: ["Kappa + Medallion on GCP", "Dead-letter topic + replay", "Live + history dashboard"]
 featured: true
 order: 1
-# TODO: add dashboard screenshot after the 18 Dec 2026 presentation
+# TODO: add dashboard screenshot after the 23 Dec 2026 presentation
 ---
 
 ## Problem
@@ -48,7 +48,7 @@ server-sent events. No API key is needed.
 
 ## Results
 
-Measured on the live system on 9 December 2026 (the presentation is on 18 December 2026):
+Measured on the live system on 9 December 2026 (the presentation is on 23 December 2026):
 
 - **Throughput:** 1.8 million edits in 24 hours, 20.8 edits per second on average and 42 in the busiest minute.
 - **Latency:** an edit reaches the pipeline 0.49 s after Wikimedia registers it (median),
