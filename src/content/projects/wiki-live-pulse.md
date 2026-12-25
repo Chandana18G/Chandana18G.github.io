@@ -1,25 +1,26 @@
 ---
 title: "Wikipedia Live Pulse: Real-Time Edit Analytics on GCP"
 date: 2026-12-23
-status: in-progress
+status: completed
 summary: "A streaming data pipeline on Google Cloud that analyses every Wikipedia edit as it happens: bots vs humans, trending pages and unusual spikes, built with Pub/Sub, Cloud Run and BigQuery."
 tags: [data-engineering, cloud, streaming, gcp]
 stack: [Python, Google Cloud Pub/Sub, Cloud Run, BigQuery, SQL, PySpark, Dataproc Serverless, Streamlit, Docker]
 github: https://github.com/Chandana18G/wiki-live-pulse
+image: /images/projects/wiki-live-pulse/dashboard.webp
+imageAlt: "The Wikipedia Live Pulse dashboard on 8 December 2026: 1,242 edits in the last minute, 18.3 edits per second, 52.6% bot share and 8 spikes in 24 hours. A line chart shows bot and human edits per minute over the last hour, with a red dashed line marking one spike."
 highlights: ["Kappa + Medallion on GCP", "Dead-letter topic + replay", "Live + history dashboard"]
 featured: true
 order: 1
-# TODO: add dashboard screenshot after the 23 Dec 2026 presentation
 ---
 
 ## Problem
 
 Wikipedia is edited around the clock, by people and by bots. The project asks how it is being
 edited right now: how much of the work is done by bots, which pages are trending, and when edit
-activity spikes. It is a course project for *Cloud Computing and Data Architectures* at SRH University of Applied Sciences
-of Applied Sciences; I built the whole pipeline: ingestion, stream processing, reliability, spike
+activity spikes. It is a course project for *Cloud Computing and Data Architectures* at SRH University of Applied
+Sciences; I built the whole pipeline: ingestion, stream processing, reliability, spike
 detection, the gold views and dashboard, deployment and IAM, the history job, tests and the
-evaluation. The project was done in a team of two with Dinesh Swaminathan, who wrote and presents security and
+evaluation. The project was done in a team of two with Dinesh Swaminathan, who wrote security and
 the advantages and disadvantages of the design; the team report is in the repository.
 
 ## Data
@@ -48,7 +49,7 @@ server-sent events. No API key is needed.
 
 ## Results
 
-Measured on the live system on 9 December 2026 (the presentation is on 23 December 2026):
+Measured on the live system on 9 December 2026:
 
 - **Throughput:** 1.8 million edits in 24 hours, 20.8 edits per second on average and 42 in the busiest minute.
 - **Latency:** an edit reaches the pipeline 0.49 s after Wikimedia registers it (median),
@@ -63,3 +64,7 @@ Measured on the live system on 9 December 2026 (the presentation is on 23 Decemb
   Wikidata.
 - **Cost:** estimated at about USD 134 per month at list price, mostly for the two always-on
   workers. The actual bill for 1–9 December was USD 6.49, covered by education credits.
+
+The cloud deployment ran from 7 to 19 December 2026 and is now offline, because the education credits
+ended. The repository includes a Docker version that runs the same producer and processor on the real
+Wikipedia stream, with a local SQLite file in place of BigQuery.
