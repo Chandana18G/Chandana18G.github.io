@@ -82,6 +82,7 @@ export const skills: SkillGroup[] = [
   { label: 'Machine learning', items: ['scikit-learn', 'XGBoost', 'time-series forecasting', 'model evaluation & CV'] },
   { label: 'NLP & GenAI', items: ['RAG', 'hybrid retrieval (BM25 + dense)', 'sentence-transformers', 'FAISS', 'Hugging Face Transformers', 'LDA / gensim', 'spaCy', 'NLTK', 'OpenAI API'] },
   { label: 'Data & BI', items: ['pandas', 'NumPy', 'ETL pipelines', 'Power BI', 'Power Query', 'DAX', 'Tableau', 'matplotlib', 'seaborn', 'Excel'] },
+  { label: 'Cloud & data engineering', items: ['Google Cloud', 'Pub/Sub', 'Cloud Run', 'BigQuery', 'PySpark'] },
   { label: 'Statistics & signals', items: ['SciPy', 'statsmodels', 'JASP', 'hypothesis testing', 'signal processing (sEMG)'] },
   { label: 'Databases', items: ['PostgreSQL', 'MySQL', 'SQLite', 'MongoDB'] },
   { label: 'Tools', items: ['Git', 'Docker', 'Linux', 'Jupyter', 'Streamlit'] },
